@@ -1,0 +1,63 @@
+#[derive(Debug, Clone)]
+pub enum Lexem {
+    Number(f64),
+    String(String),
+    Identifier(String),
+    Take,
+    Where,
+    GroupBy,
+    Fn(String),
+    LPar,
+    RPar,
+    Comma,
+    EOF,
+    True,
+    False,
+
+    BANG,
+    SLASH,
+    STAR,
+    MINUS,
+    PLUS,
+    GT,
+    GTE,
+    LT,
+    LTE,
+    EQ,
+    NEQ,
+    AND,
+    OR,
+}
+
+impl ToString for Lexem {
+    fn to_string(&self) -> String {
+        match self {
+            Lexem::Number(n) => n.to_string(),
+            Lexem::String(s) => format!("\"{s}\""),
+            Lexem::Identifier(i) => i.to_string(),
+            Lexem::Take => "take".to_string(),
+            Lexem::Where => "where".to_string(),
+            Lexem::GroupBy => "group_by".to_string(),
+            Lexem::Fn(fn_name) => fn_name.to_string(),
+            Lexem::LPar => "(".to_string(),
+            Lexem::RPar => ")".to_string(),
+            Lexem::Comma => ",".to_string(),
+            Lexem::EOF => "EOF".to_string(),
+            Lexem::True => "true".to_string(),
+            Lexem::False => "false".to_string(),
+            Lexem::BANG => "!".to_string(),
+            Lexem::SLASH => "/".to_string(),
+            Lexem::STAR => "*".to_string(),
+            Lexem::MINUS => "-".to_string(),
+            Lexem::PLUS => "+".to_string(),
+            Lexem::GT => ">".to_string(),
+            Lexem::GTE => ">=".to_string(),
+            Lexem::LT => "<".to_string(),
+            Lexem::LTE => "<=".to_string(),
+            Lexem::EQ => "==".to_string(),
+            Lexem::NEQ => "!=".to_string(),
+            Lexem::AND => "&&".to_string(),
+            Lexem::OR => "||".to_string(),
+        }
+    }
+}

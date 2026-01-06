@@ -1,4 +1,4 @@
-use crate::interpreter::lexer::Lexem;
+use crate::interpreter::{expression::Expression, lexem::Lexem};
 
 fn variant_eq<T>(a: &T, b: &T) -> bool {
     std::mem::discriminant(a) == std::mem::discriminant(b)
@@ -9,36 +9,6 @@ pub enum ParsingError {
     ExpectedToken(Lexem),
     Unexpected(Lexem),
     Unreachable,
-}
-
-#[derive(Debug)]
-pub enum Expression {
-    Number(f64),
-    String(String),
-    Boolean(bool),
-    FunctionCall {
-        function_name: String,
-        arguments: Vec<Expression>,
-    },
-    Binary {
-        left: Box<Expression>,
-        right: Box<Expression>,
-        operator: Lexem,
-    },
-    Unary {
-        operator: Lexem,
-        right: Box<Expression>,
-    },
-    Take {
-        columns: Vec<Expression>,
-        where_cond: Option<Box<Expression>>,
-        group_by: Option<Vec<Expression>>,
-    },
-    Identifier(String),
-    Fn {
-        name: String,
-        args: Vec<Expression>,
-    },
 }
 
 #[derive(Debug)]
@@ -278,13 +248,4 @@ impl Parser {
 }
 
 #[cfg(test)]
-mod lexer_test {
-    use super::*;
-    use crate::interpreter::lexer::Lexer;
-
-    #[test]
-    fn test_parser() {
-        let mut lexer = Lexer::new("take sum(col),col2,col3 where (col == '78' or col == 52) and col2 > 52 group_by col,col2");
-        let mut parser = Parser::new(lexer.lex());
-    }
-}
+mod lexer_test {}

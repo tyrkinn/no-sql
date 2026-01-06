@@ -1,30 +1,35 @@
-use std::{fs::{File}, io::{BufRead, BufReader, Read}};
+use std::fs::File;
 
-use crate::parser::{parser::get_rules};
+use crate::{
+    csv::parser::CsvParser,
+    interpreter::{
+        lexer::Lexer,
+        parser::{Parser, ParsingError},
+    },
+};
 
-pub mod parser;
+pub mod csv;
 pub mod interpreter;
 
-fn main() {
+fn main() -> Result<(), ParsingError> {
     let f = File::open("./example.csv".to_string()).expect("file not found");
-    let f2 = File::open("./example.csv".to_string()).expect("file not found");
-    let mut line_reader = BufReader::new(f);
-    let rule_reader = BufReader::new(f2);
-    let lines = line_reader.by_ref().lines();
-    // println!("{}, {}", lines.count(), rule_reader.lines().count());
-    
-    let rules = get_rules(rule_reader.lines());
 
-    let parser = parser::parser::Parser::new( 10, lines, rules);
+    let source = r#"
+    take ID, Name, Email where (ID * 3) < 10
+    "#;
+    let mut lexer = Lexer::new(source);
+    let mut parser = Parser::new(lexer.lex());
+    let tree = parser.parse()?;
+    println!("{}", tree.to_string());
+    let columns = tree.extract_identifiers();
+    let filter = tree.clone().extract_filter();
+    let parser = CsvParser::new(f, filter, columns).unwrap();
 
-    let res:i32 = parser
-    .into_iter()
-    .map(|x| -> i32 {
-        interpreter::fns::sum(x.col_values("Age".to_string()).unwrap())
-    }).sum();
-    
-    println!("res: {}", res)
-    // for row in parser.into_iter().map_while(Option::Some){
-    //     println!(" {} ", row);
-    // }
+    println!("{}", parser.header_string());
+
+    for v in parser {
+        println!("{v}")
+    }
+
+    Ok(())
 }

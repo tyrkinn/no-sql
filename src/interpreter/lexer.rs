@@ -1,37 +1,6 @@
 use std::process::exit;
 
-#[derive(Debug, Clone)]
-pub enum Lexem {
-    Number(f64),
-    String(String),
-    Identifier(String),
-    Operator(String),
-    Keyword(String),
-    Take,
-    Where,
-    GroupBy,
-    Fn(String),
-    LPar,
-    RPar,
-    Comma,
-    EOF,
-    True,
-    False,
-
-    BANG,
-    SLASH,
-    STAR,
-    MINUS,
-    PLUS,
-    GT,
-    GTE,
-    LT,
-    LTE,
-    EQ,
-    NEQ,
-    AND,
-    OR,
-}
+use crate::interpreter::lexem::Lexem;
 
 pub struct Lexer {
     input: Vec<char>,
@@ -178,10 +147,6 @@ impl Lexer {
 
     fn next(&mut self) {
         self.pos += 1
-    }
-
-    fn back(&mut self) {
-        self.pos -= 1
     }
 
     fn in_bounds(&self) -> bool {
